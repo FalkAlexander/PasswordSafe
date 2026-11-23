@@ -1063,6 +1063,10 @@ class SafeEntry(SafeElement):
                     "Error caught in OTP token generation (likely invalid "
                     "base32 secret).",
                 )
+            except ValueError:
+                logging.debug(
+                    "Error caught in OTP token generation (likely secret is too short)."
+                )
 
         return None
 

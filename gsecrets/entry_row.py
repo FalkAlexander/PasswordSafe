@@ -70,7 +70,7 @@ class EntryRow(Adw.Bin):
         )
         self._signals.connect_closure(
             "notify::otp",
-            self._on_entry_opt_token_changed,
+            self._on_entry_otp_token_changed,
             False,
         )
         self._signals.connect_closure(
@@ -111,7 +111,7 @@ class EntryRow(Adw.Bin):
         self._on_entry_name_changed(element, None)
         self._on_entry_username_changed(element, None)
         self._on_entry_password_changed(element, None)
-        self._on_entry_opt_token_changed(element, None)
+        self._on_entry_otp_token_changed(element, None)
         self._on_entry_color_changed(element, None)
         self._on_entry_notify_expired(element, None)
         self._on_selection_mode_notify(self.unlocked_database, None)
@@ -202,7 +202,7 @@ class EntryRow(Adw.Bin):
         entry_password = GLib.markup_escape_text(safe_entry.props.password)
         self._entry_copy_pass_button.set_visible(bool(entry_password))
 
-    def _on_entry_opt_token_changed(
+    def _on_entry_otp_token_changed(
         self,
         safe_entry: SafeEntry,
         _value: GObject.ParamSpec,

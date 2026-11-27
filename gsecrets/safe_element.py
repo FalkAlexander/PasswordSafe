@@ -2,6 +2,7 @@
 # pylint: disable=too-many-lines
 from __future__ import annotations
 
+import inspect
 import binascii
 import logging
 import pyotp
@@ -13,7 +14,6 @@ from typing import NamedTuple
 
 from pykeepass.entry import reserved_keys
 from gi.repository import Gio, GLib, GObject, Gtk
-from pyotp import parse_uri
 
 from gsecrets.attributes_model import AttributesModel
 
@@ -1290,3 +1290,23 @@ ICONS = {
     "67": Icon("application-certificate-symbolic"),
     "68": Icon("phone-apple-iphone-symbolic", True),
 }
+
+
+# The ignore lints for mypy can be removed once pyotp 2.12.2 lands in fedora.
+def parse_uri(uri: str) -> TOTP80 | None:
+    kwargs = {}
+    try:
+        inspect.getcallargs(pyotp.parse_uri, uri, totp_factory=TOTP80)  # type: ignore
+    except TypeError:
+        logging.warning("pyotp is older than 2.12.2. Cannot set min secret length.")
+    else:
+        logging.debug("pyotp is newer than 2.12.2.")
+        kwargs["totp_factory"] = TOTP80
+
+    try:
+        parsed = pyotp.parse_uri(uri, **kwargs)
+    except ValueError:
+        logging.exception("Invalid OTP uri")
+        return None
+
+    return parsed  # type: ignore

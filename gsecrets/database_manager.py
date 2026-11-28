@@ -139,6 +139,10 @@ class DatabaseManager(GObject.Object):
 
         if not self._elements_loaded:
             now = perf_counter()
+
+            root = SafeGroup(self, self.db.root_group)
+            self.groups.append(root)
+
             GLib.idle_add(self._load_groups, now, priority=PRIORITY)
             GLib.idle_add(self._load_entries, now, priority=PRIORITY)
 
@@ -159,7 +163,9 @@ class DatabaseManager(GObject.Object):
         to_load = min(BATCH_SIZE, total - n_loaded)
 
         groups = [
-            SafeGroup(self, g) for g in self.db.groups[n_loaded : n_loaded + to_load]
+            SafeGroup(self, g)
+            for g in self.db.groups[n_loaded : n_loaded + to_load]
+            if not g.is_root_group
         ]
         self.groups.splice(n_loaded, 0, groups)
 

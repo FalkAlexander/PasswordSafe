@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 14.2 - 2026-11-27
+- Allow OTP secrets with secrets between 80 and 112 bits to work again with
+  pyotp 2.12.2 or newer when they are stored using a otpauth uri.
+
 ## 14.1 - 2026-11-20
 - Allow OTP secrets with secrets with 80 bits again to be compatible with
   existing secrets with pyotp 2.12.1 or newer.

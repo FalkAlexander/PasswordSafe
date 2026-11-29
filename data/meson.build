@@ -101,4 +101,19 @@ if compile_schemas.found()
   )
 endif
 
+service_conf = configuration_data()
+service_conf.set('APP_ID', application_id)
+service_conf.set('BINDIR', bindir)
+configure_file(
+  input: 'org.gnome.World.Secrets.service.in',
+  output: '@0@.service'.format(application_id),
+  configuration: service_conf,
+  install_dir: join_paths(
+    get_option('prefix'),
+    get_option('datadir'),
+    'dbus-1',
+    'services',
+  ),
+)
+
 subdir('icons')

@@ -43,6 +43,9 @@ class Application(Adw.Application):
     def do_startup(self):  # pylint: disable=arguments-differ
         Adw.Application.do_startup(self)
 
+        if self.get_flags() & Gio.ApplicationFlags.IS_SERVICE:
+            self.set_inactivity_timeout(10_000)
+
         GtkSource.init()
 
         Gtk.Window.set_default_icon_name(const.APP_ID)
